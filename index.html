@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GEOMETRY QUEST — The Lost Dimension</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Canvas for animated background and portal -->
+    <canvas id="gameCanvas" width="1200" height="700" aria-hidden="true"></canvas>
+
+    <!-- UI Layer (DOM) for accessibility and controls -->
+    <div id="ui">
+      <header class="title-block">
+        <h1 id="title">GEOMETRY QUEST</h1>
+        <h2 id="subtitle">THE LOST DIMENSION</h2>
+      </header>
+
+      <nav id="menu" class="panel glass">
+        <button class="btn primary" id="playBtn" data-action="play">PLAY</button>
+        <button class="btn" id="howtoBtn" data-action="howto">HOW TO PLAY</button>
+        <button class="btn" id="settingsBtn" data-action="settings">SETTINGS</button>
+      </nav>
+
+      <!-- Overlays -->
+      <section id="overlay-howto" class="overlay hidden" role="dialog" aria-labelledby="howtoTitle">
+        <div class="overlay-panel glass">
+          <h3 id="howtoTitle">HOW TO PLAY</h3>
+          <div class="overlay-content">
+            <dl>
+              <dt>MOVE</dt>
+              <dd>A / D or ← / →</dd>
+
+              <dt>JUMP</dt>
+              <dd>W / ↑ / SPACE</dd>
+
+              <dt>INTERACT</dt>
+              <dd>E</dd>
+
+              <dt>PAUSE</dt>
+              <dd>ESC</dd>
+            </dl>
+
+            <p class="blurb">Explore futuristic worlds, solve geometry challenges and restore the Dimension Core.</p>
+          </div>
+          <div class="overlay-actions">
+            <button class="btn" data-action="back">BACK</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="overlay-settings" class="overlay hidden" role="dialog" aria-labelledby="settingsTitle">
+        <div class="overlay-panel glass">
+          <h3 id="settingsTitle">SETTINGS</h3>
+          <div class="overlay-content settings-grid">
+            <label class="toggle-row">Sound Effects
+              <div class="toggle">
+                <input type="checkbox" id="sfxToggle">
+                <span class="slider"></span>
+                <span class="state">ON</span>
+              </div>
+            </label>
+
+            <label class="toggle-row">Music
+              <div class="toggle">
+                <input type="checkbox" id="musicToggle">
+                <span class="slider"></span>
+                <span class="state">ON</span>
+              </div>
+            </label>
+
+            <label class="toggle-row">Reduced Motion
+              <div class="toggle">
+                <input type="checkbox" id="reducedToggle">
+                <span class="slider"></span>
+                <span class="state">OFF</span>
+              </div>
+            </label>
+
+            <div class="controls-help">
+              <h4>Controls</h4>
+              <p>For Stage 1 the controls are informational only. Later stages will map these to gameplay.</p>
+            </div>
+          </div>
+
+          <div class="overlay-actions">
+            <button class="btn" data-action="back">BACK</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Temporary message modal for PLAY button -->
+      <section id="playComing" class="overlay hidden" role="dialog">
+        <div class="overlay-panel glass">
+          <h3>GAMEPLAY COMING IN STAGE 2</h3>
+          <p>Stage 1 contains the menu and foundations only. Gameplay will arrive in Stage 2.</p>
+          <div class="overlay-actions">
+            <button class="btn" data-action="back">BACK</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- small visually hidden status for accessibility -->
+      <div id="a11yStatus" aria-live="polite" class="sr-only"></div>
+    </div>
+  </div>
+
+  <script defer src="game.js"></script>
+</body>
+</html>
